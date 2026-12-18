@@ -1,0 +1,80 @@
+:root {
+  --ink: #15252b;
+  --soft: #4a5b63;
+  --wall: #dbe6ea;
+  --paper: #ffffff;
+  --action: #0b5c74;
+  --line: #b4c6cd;
+  --alert: #8c2f45;
+  font: 400 1rem/1.5 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--wall);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, dl, dd { margin: 0; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+
+.app { display: flex; flex-direction: column; height: 100dvh; }
+header, main > *, form { width: 100%; max-width: 60rem; margin-inline: auto; padding-inline: 1.25rem; }
+header { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; }
+h1 { font-size: 1.125rem; font-weight: 700; }
+main { flex: 1; overflow-y: auto; scrollbar-gutter: stable both-edges; scrollbar-width: thin; scrollbar-color: var(--soft) transparent; }
+
+.quiet { padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 0.5rem; background: transparent; }
+.quiet:hover { background: var(--paper); }
+.link { padding: 0; border: 0; background: none; color: var(--action); font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 0.2em; }
+.link:disabled { color: var(--soft); }
+
+.empty { padding-top: 18vh; }
+.lead { margin-bottom: 0.75rem; font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
+.examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+
+.turn { padding-block: 1rem 1.5rem; }
+/* Leaves room for the newest question to sit at the top of the view. */
+.turn:last-child { min-height: 100%; }
+.question { width: fit-content; max-width: min(34rem, 85%); margin-left: auto; padding: 0.6rem 1rem; border-radius: 1rem 1rem 0.2rem 1rem; background: var(--ink); color: var(--paper); white-space: pre-wrap; overflow-wrap: anywhere; }
+.reply, .waiting, .error { margin-top: 1.25rem; }
+.answer { max-width: 42rem; overflow-x: auto; overflow-wrap: anywhere; }
+.answer > * + * { margin-top: 0.75rem; }
+.answer td, .answer th { padding: 0.3rem 0.9rem 0.3rem 0; text-align: left; vertical-align: top; }
+.waiting { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.error { max-width: 42rem; padding-left: 1rem; border-left: 4px solid var(--alert); }
+.error > * + * { margin-top: 0.5rem; }
+
+/* Badges hang from a rail, like a reception board. */
+.rail { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17.5rem, 100%), 1fr)); gap: 2rem 1.5rem; align-items: start; margin-top: 1.25rem; padding-top: 1.1rem; border-top: 5px solid var(--soft); }
+.badge { position: relative; max-width: 21rem; border-radius: 0.9rem; background: var(--paper); box-shadow: 0 2px 0 var(--line); transform-origin: 50% -1.1rem; animation: hang 0.7s ease-out; }
+.badge::before { content: ''; position: absolute; z-index: 1; top: -1.1rem; left: calc(50% - 0.3rem); width: 0.6rem; height: 2.1rem; border-radius: 0 0 0.3rem 0.3rem; background: var(--soft); }
+@keyframes hang {
+  0% { transform: rotate(-3.5deg); }
+  45% { transform: rotate(2deg); }
+  75% { transform: rotate(-0.8deg); }
+}
+.band { display: flex; align-items: flex-end; gap: 0.75rem; padding: 2.6rem 1.1rem 0.9rem; border-radius: 0.9rem 0.9rem 0 0; color: #fff; }
+.slot { position: absolute; top: 0.7rem; left: calc(50% - 1.5rem); width: 3rem; height: 0.6rem; border-radius: 1rem; background: var(--wall); }
+.initials { font-size: 2.5rem; font-weight: 800; line-height: 0.9; letter-spacing: -0.03em; }
+.office { margin-left: auto; font-weight: 600; text-align: right; }
+.details { padding: 1rem 1.1rem 1.2rem; }
+h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; }
+.title { margin-top: 0.15rem; color: var(--soft); }
+dl { margin-top: 0.9rem; font-size: 0.9375rem; }
+.row + .row { margin-top: 0.6rem; }
+dt { font-size: 0.8125rem; color: var(--soft); }
+dd { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+dd span { min-width: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.copy { flex: none; padding: 0 0.25rem; border: 0; background: none; color: var(--action); font-size: 0.8125rem; }
+.copy:hover { text-decoration: underline; }
+
+form { display: flex; gap: 0.6rem; padding-block: 0.75rem 1.25rem; }
+textarea { flex: 1; min-width: 0; max-height: 9rem; padding: 0.75rem 1rem; border: 1px solid var(--soft); border-radius: 0.6rem; background: var(--paper); resize: none; field-sizing: content; }
+textarea::placeholder { color: var(--soft); }
+form button { align-self: flex-end; padding: 0.75rem 1.25rem; border: 1px solid var(--action); border-radius: 0.6rem; background: var(--action); color: #fff; font-weight: 600; }
+form button:disabled { border-color: var(--line); background: transparent; color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .badge { animation: none; }
+}

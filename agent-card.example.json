@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Worker lookup",
+  "description": "Retrieves worker data from Workday based on a worker's name.",
+  "version": "1.0.0",
+  "preferredTransport": "JSONRPC",
+  "url": "https://us.agent.workday.com/v1/a2a/YOUR_TENANT/YOUR_AGENT_ID",
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "security": [{ "WorkdayOAuth": [] }],
+  "securitySchemes": {
+    "WorkdayOAuth": {
+      "type": "oauth2",
+      "flows": {
+        "authorizationCode": {
+          "authorizationUrl": "https://us.agent.workday.com/auth/authorize/YOUR_TENANT",
+          "tokenUrl": "https://us.agent.workday.com/auth/oauth2/YOUR_TENANT/token",
+          "scopes": {}
+        }
+      }
+    }
+  },
+  "skills": []
+}
